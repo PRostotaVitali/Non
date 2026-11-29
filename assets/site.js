@@ -1,0 +1,10 @@
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)}, T=JSON.parse($('local-i18n').textContent), cur=document.documentElement.lang;
+var menu=$('menu'),burger=$('burger');burger.addEventListener('click',function(){var open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',String(open));});menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+var pp=$('pp');document.querySelectorAll('a[href="#privacy"]').forEach(function(a){a.addEventListener('click',function(e){if(typeof pp.showModal==='function'){e.preventDefault();pp.showModal();}});});$('ppx').addEventListener('click',function(){if(typeof pp.close==='function')pp.close();});
+document.querySelectorAll('[data-pre]').forEach(function(a){a.addEventListener('click',function(){$('fint').selectedIndex=0;});});
+function letter(){var f=new FormData($('form'));return {subj:T.mail_subj+(f.get('org')?' — '+f.get('org'):''),body:T.f_name+': '+f.get('name')+'\n'+T.f_org+': '+f.get('org')+'\nE-mail: '+f.get('email')+'\n'+T.f_country+': '+f.get('country')+'\n'+T.f_int+': '+f.get('int')+'\n\n'+f.get('msg')};}
+$('form').addEventListener('submit',function(e){e.preventDefault();var f=$('form').elements,o=$('out');o.style.display='block';if(f.website.value)return;if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){o.textContent=T.f_err;return;}if(!f.consent.checked){o.textContent=T.f_cerr;return;}var m=letter();o.textContent=T.f_ok;location.href='mailto:immunonbio@gmail.com?subject='+encodeURIComponent(m.subj)+'&body='+encodeURIComponent(m.body);});
+$('copy').addEventListener('click',function(){var m=letter(),txt='To: immunonbio@gmail.com\n'+m.subj+'\n\n'+m.body,o=$('out');o.style.display='block';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){o.textContent=T.f_copied;},function(){o.textContent=txt;});}else{o.textContent=txt;}});
+document.documentElement.classList.add('js');
+})();
